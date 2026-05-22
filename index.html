@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveFlix | 1st Anniversary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* INTRO */
+    .intro {
+      min-height: 100vh;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0.35)),
+        url('images/hero.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 40px 7%;
+    }
+
+    .intro-content {
+      max-width: 720px;
+      animation: fadeUp 1.1s ease forwards;
+    }
+
+    .logo {
+      position: fixed;
+      top: 24px;
+      left: 7%;
+      z-index: 50;
+      color: #e50914;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .intro h1 {
+      font-size: clamp(42px, 8vw, 92px);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .intro h1 span {
+      color: #e50914;
+    }
+
+    .intro p {
+      color: #ddd;
+      font-size: clamp(15px, 2vw, 20px);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn-red {
+      background: #e50914;
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: #ff1d29;
+      transform: scale(1.05);
+    }
+
+    .btn-dark {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      backdrop-filter: blur(10px);
+      margin-left: 10px;
+    }
+
+    .btn-dark:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* PROFILES */
+    .profiles {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 7% 40px;
+      background: radial-gradient(circle at top, #171717, #050505 65%);
+    }
+
+    .profiles h2 {
+      font-size: clamp(30px, 5vw, 58px);
+      margin-bottom: 45px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 28px;
+      width: min(900px, 100%);
+    }
+
+    .profile-card {
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-10px) scale(1.04);
+    }
+
+    .avatar {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e50914, #711018);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(36px, 6vw, 70px);
+      box-shadow: 0 20px 40px rgba(229,9,20,0.25);
+      border: 3px solid transparent;
+    }
+
+    .profile-card:hover .avatar {
+      border-color: #fff;
+    }
+
+    .profile-card p {
+      margin-top: 14px;
+      color: #ccc;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    /* MAIN */
+    .main {
+      min-height: 100vh;
+      background: #050505;
+      padding-bottom: 60px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 7%;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-logo {
+      color: #e50914;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .nav-link {
+      color: #ddd;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .music-btn {
+      background: #151515;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 78vh;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      padding: 80px 7% 40px;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(1.5px);
+      opacity: 0.75;
+      transform: scale(1.08);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,5,5,0.75) 5%, rgba(0,0,0,0.08)),
+                  linear-gradient(to right, rgba(0,0,0,0.55), rgba(0,0,0,0.1));
+      z-index: -1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #8ef58e;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: clamp(40px, 7vw, 82px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #ddd;
+      line-height: 1.8;
+      margin-bottom: 26px;
+      font-size: 17px;
+    }
+
+    .section {
+      padding: 32px 7% 10px;
+    }
+
+    .section h3 {
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .movie-card {
+      position: relative;
+      min-height: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #151515;
+      transition: 0.35s ease;
+    }
+
+    .movie-card:hover {
+      transform: scale(1.05);
+      z-index: 3;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+
+    .movie-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      opacity: 0.85;
+      transition: 0.3s;
+    }
+
+    .movie-card:hover img {
+      opacity: 0.55;
+      transform: scale(1.08);
+    }
+
+    .movie-info {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+    }
+
+    .movie-info h4 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .movie-info p {
+      font-size: 13px;
+      color: #ddd;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      width: min(950px, 100%);
+      background: #111;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+      animation: zoomIn 0.35s ease;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 75vh;
+      height: auto;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 24px;
+    }
+
+    .modal-content h3 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: #ddd;
+      line-height: 1.8;
+    }
+
+    .close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* FINAL */
+    .final {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #331016, #050505 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 7%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-card {
+      max-width: 780px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(18px);
+      padding: 45px;
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    .final-card h2 {
+      font-size: clamp(36px, 6vw, 72px);
+      margin-bottom: 20px;
+    }
+
+    .final-card p {
+      color: #eee;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    .heart {
+      position: absolute;
+      color: #e50914;
+      animation: float 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      to { transform: translateY(-20vh) scale(1.4); opacity: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .profile-grid, .row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navbar {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .nav-left {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .intro, .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .profile-grid, .row {
+        grid-template-columns: 1fr;
+      }
+
+      .movie-card {
+        min-height: 280px;
+      }
+
+      .modal-box img {
+        max-height: 65vh;
+        height: auto;
+      }
+
+      .btn {
+        width: 100%;
+        margin: 8px 0 0;
+      }
+
+      .final-card {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo" id="topLogo">LoveFlix</div>
+
+  <section class="intro" id="introPage">
+    <div class="intro-content">
+      <h1>Our 1st <span>Anniversary</span></h1>
+      <p>One year. So many smiles, memories, cute fights, laughs, and moments that became our favorite episodes. Welcome to our own Netflix of love.</p>
+      <button class="btn btn-red" onclick="showProfiles()">▶ Start Watching</button>
+      <button class="btn btn-dark" onclick="showFinal()">❤ Open Surprise</button>
+    </div>
+  </section>
+
+  <section class="profiles hidden" id="profilePage">
+    <h2>Who's watching our story?</h2>
+    <div class="profile-grid">
+      <div class="profile-card" onclick="openMemory('3 Months')">
+        <div class="avatar">💗</div>
+        <p>3 Months</p>
+      </div>
+      <div class="profile-card" onclick="openMemory('6 Months')">
+        <div class="avatar">🌙</div>
+        <p>6 Months</p>
+      </div>
+      <div class="profile-card" onclick="openMemory('8 Months')">
+        <div class="avatar">✨</div>
+        <p>8 Months</p>
+      </div>
+      <div class="profile-card" onclick="openMemory('12 Months')">
+        <div class="avatar">👑</div>
+        <p>12 Months</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="main hidden" id="mainPage">
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="nav-logo">LoveFlix</div>
+        <span class="nav-link" onclick="showProfiles()">Profiles</span>
+        <span class="nav-link" onclick="openMemory('3 Months')">3 Months</span>
+        <span class="nav-link" onclick="openMemory('6 Months')">6 Months</span>
+        <span class="nav-link" onclick="openMemory('8 Months')">8 Months</span>
+        <span class="nav-link" onclick="openMemory('12 Months')">12 Months</span>
+      </div>
+      <button class="music-btn" onclick="toggleMusic()" id="musicBtn">♪ Music Off</button>
+    </nav>
+
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
+        <source src="videos/background.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <span class="tag">100% Match • Limited Series • Forever</span>
+        <h2 id="memoryTitle">Our Memories</h2>
+        <p id="memoryDesc">Choose a month profile and start watching the cutest episodes of our story.</p>
+        <button class="btn btn-red" onclick="playFirstCard()">▶ Play Memory</button>
+        <button class="btn btn-dark" onclick="showFinal()">❤ Final Surprise</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 id="rowTitle">Memory Episodes</h3>
+      <div class="row" id="memoryRow"></div>
+    </section>
+  </main>
+
+  <section class="final hidden" id="finalPage">
+    <div class="final-card">
+      <h2>Season 2 Coming Soon...</h2>
+      <p>
+        Happy 1st Anniversary, my love. This one year with you became my favorite story.
+        Every small moment with you feels special, and I want many more seasons, many more memories,
+        and one forever ending with you.
+      </p>
+      <button class="btn btn-red" onclick="showProfiles()">Watch Again</button>
+    </div>
+  </section>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">×</button>
+      <img id="modalImg" src="" alt="Memory image">
+      <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="music/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const memories = {
+      '3 Months': {
+        desc: 'The beginning chapter. New feelings, cute talks, and the first moments that made us close.',
+        cards: [
+          {
+            title: 'The Beginning',
+            img: 'images/3month-1.jpg',
+            text: 'This was the start of our beautiful story. Even small talks felt so special because it was with you.'
+          },
+          {
+            title: 'First Cute Memory',
+            img: 'images/3month-2.jpg',
+            text: 'A simple moment, but it stayed in my heart like a favorite scene I never want to skip.'
+          },
+          {
+            title: 'Our First Laughs',
+            img: 'images/3month-3.jpg',
+            text: 'The way we laughed together made me realize how peaceful and happy you make me feel.'
+          }
+        ]
+      },
+      '6 Months': {
+        desc: 'Half a year of love, comfort, trust, and memories that made our bond stronger.',
+        cards: [
+          {
+            title: 'Half-Year Magic',
+            img: 'images/6month-1.jpg',
+            text: 'Six months with you felt like a sweet movie I wanted to watch again and again.'
+          },
+          {
+            title: 'Comfort Zone',
+            img: 'images/6month-2.jpg',
+            text: 'You became my safest place, the person I wanted to tell everything to.'
+          },
+          {
+            title: 'Best Us Moment',
+            img: 'images/6month-3.jpg',
+            text: 'This memory reminds me that love is not only big surprises, but also small moments with the right person.'
+          },
+          {
+            title: 'My Favorite Person',
+            img: 'images/6month-4.jpg',
+            text: 'By this time, you were not just special. You were my favorite person.'
+          },
+          {
+            title: 'Our Bond',
+            img: 'images/6month-5.jpg',
+            text: 'Every day together made our connection stronger and more beautiful.'
+          },
+          {
+            title: 'Sweet Memories',
+            img: 'images/6month-6.jpg',
+            text: 'These memories became moments I never want to forget in my life.'
+          }
+        ]
+      },
+      '8 Months': {
+        desc: 'More love, more understanding, more funny fights, and more reasons to choose each other.',
+        cards: [
+          {
+            title: 'Growing Together',
+            img: 'images/8month-1.jpg',
+            text: 'Eight months taught me that love grows stronger when two hearts choose each other every day.'
+          },
+          {
+            title: 'Cute Fight Episode',
+            img: 'images/8month-2.jpg',
+            text: 'Even our small fights became part of our story because we always came back with more love.'
+          },
+          {
+            title: 'Your Smile',
+            img: 'images/8month-3.jpg',
+            text: 'Your smile is one of those things that can change my whole mood in seconds.'
+          },
+          {
+            title: 'More Than Before',
+            img: 'images/8month-4.jpg',
+            text: 'With every month, I loved you more than I did before.'
+          }
+        ]
+      },
+      '12 Months': {
+        desc: 'One full year. Our first season completed with love, memories, lessons, and forever dreams.',
+        cards: [
+          {
+            title: 'One Year Completed',
+            img: 'images/12month-1.jpg',
+            text: 'Happy 1st Anniversary. One year with you became the most beautiful chapter of my life.'
+          },
+          {
+            title: 'Our Forever Promise',
+            img: 'images/12month-2.jpg',
+            text: 'I do not just want memories with you. I want a future with you, filled with love and happiness.'
+          },
+          {
+            title: 'Best Season Ever',
+            img: 'images/12month-3.jpg',
+            text: 'Season 1 of us was magical. I am ready for every next season with you.'
+          },
+          {
+            title: 'Final Surprise',
+            img: 'images/12month-4.jpg',
+            text: 'You are my favorite story, my favorite person, and my favorite forever.'
+          },
+          {
+            title: 'Forever Us',
+            img: 'images/12month-5.jpg',
+            text: 'No matter how many years pass, I will always choose you again and again.'
+          }
+        ]
+      }
+    };
+
+    let currentCards = [];
+    let musicPlaying = false;
+
+    function hideAllPages() {
+      document.getElementById('introPage').classList.add('hidden');
+      document.getElementById('profilePage').classList.add('hidden');
+      document.getElementById('mainPage').classList.add('hidden');
+      document.getElementById('finalPage').classList.add('hidden');
+      document.getElementById('topLogo').classList.add('hidden');
+    }
+
+    function showProfiles() {
+      hideAllPages();
+      document.getElementById('topLogo').classList.remove('hidden');
+      document.getElementById('profilePage').classList.remove('hidden');
+    }
+
+    function openMemory(month) {
+      hideAllPages();
+      document.getElementById('mainPage').classList.remove('hidden');
+
+      const music = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+
+      music.play().then(() => {
+        musicPlaying = true;
+        btn.innerText = '♪ Music On';
+      }).catch(() => {
+        console.log('Autoplay blocked until user interaction');
+      });
+
+      const data = memories[month];
+      currentCards = data.cards;
+
+      document.getElementById('memoryTitle').innerText = month + ' Memories';
+      document.getElementById('memoryDesc').innerText = data.desc;
+      document.getElementById('rowTitle').innerText = month + ' Episodes';
+
+      const row = document.getElementById('memoryRow');
+      row.innerHTML = '';
+
+      data.cards.forEach((card, index) => {
+        row.innerHTML += `
+          <div class="movie-card" onclick="openModal(${index})">
+            <img src="${card.img}" alt="${card.title}">
+            <div class="movie-info">
+              <h4>${card.title}</h4>
+              <p>Click to open this memory</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openModal(index) {
+      const card = currentCards[index];
+      document.getElementById('modalImg').src = card.img;
+      document.getElementById('modalTitle').innerText = card.title;
+      document.getElementById('modalText').innerText = card.text;
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    function playFirstCard() {
+      if (currentCards.length > 0) openModal(0);
+    }
+
+    function showFinal() {
+      hideAllPages();
+      document.getElementById('finalPage').classList.remove('hidden');
+      createHearts();
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+
+      if (!musicPlaying) {
+        music.play();
+        musicPlaying = true;
+        btn.innerText = '♪ Music On';
+      } else {
+        music.pause();
+        musicPlaying = false;
+        btn.innerText = '♪ Music Off';
+      }
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 28; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 22 + 14 + 'px';
+        heart.style.animationDuration = Math.random() * 4 + 4 + 's';
+        heart.style.animationDelay = Math.random() * 2 + 's';
+        document.getElementById('finalPage').appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7500);
+      }
+    }
+  </script>
+</body>
+</html>
